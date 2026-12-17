@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hectools"
+dynamic = ["version"]
+authors = [
+    { name = "aaronchh", email = "aaronhsu219@gmail.com" },
+]
+description = "Tools for HEC-RAS projects"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/AaronOET/hectools"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+hectools = "hectools.cli:main"
+clrras = "hectools.clrras:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "hectools.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
